@@ -42,14 +42,14 @@ Both versions share the exact same blank base body, proportions, smooth white sk
 
 | Variant | Triangles (with outlines) | Bones | Morph Targets | Animations | Emissive Materials (glTF/GLB) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Combined Base** (`gs_bboy_base.*`) | 44,164 | 56 | 11 + Basis (on `Face_V2_Dots`) | 7 | None (0) |
-| **V1 Line** (`gs_bboy_v1_line.*`) | 41,700 | 56 | 0 | 7 | None (0) |
-| **V2 Dots** (`gs_bboy_v2_dots.*`) | 43,116 | 56 | 11 + Basis | 7 | None (0) |
+| **Combined Base** (`gs_bboy_base.*`) | 53,176 | 56 | 11 + Basis (on `Face_V2_Dots`) | 7 | None (0) |
+| **V1 Line** (`gs_bboy_v1_line.*`) | 50,712 | 56 | 0 | 7 | None (0) |
+| **V2 Dots** (`gs_bboy_v2_dots.*`) | 52,128 | 56 | 11 + Basis | 7 | None (0) |
 
-- **Height**: ~1.585 m (sphere head radius `0.215 m`, feet grounded cleanly at `Z = 0.0`)
+- **Height**: ~1.52 m (sphere head radius `0.215 m`, feet grounded cleanly at `Z = 0.0`)
 - **Skinning**: Max 4 bone influences per vertex (glTF/Unity standard), normalized, smooth deformation across shoulders, elbows, hips, knees, wrists, and all 5 fingers. Head and face meshes are rigidly weighted 100% to `Head` so the sphere and facial markings never distort during headspins or freezes.
 - **Shaders & Outlines**:
-  - In `.blend` source files: 3-band EEVEE cel/toon shader (`Toon_White_Skin`) with subtle procedural micro-variation texture, soft glossy rim highlight, and shadow-transparent inverted-hull `Outline_Black` Solidify shell (tapered on fingers via `Outline_Weight`).
+  - In `.blend` source files: 2-band flat graphic EEVEE cel/toon shader (`Toon_White_Flat2D`: pure white base + one crisp cool-gray shadow band, zero bump/gradients for a 2D-from-all-angles look), and shadow-transparent inverted-hull `Outline_Black` Solidify shell (tapered on fingers via `Outline_Weight`).
   - In `.glb`, `.gltf`, `.fbx`, and `.obj` exports: clean PBR Principled BSDF materials with **zero emission** so models never wash out in engines, with the inverted-hull black outline baked into the skinned mesh.
 
 ---
@@ -150,4 +150,4 @@ loader.load('models/gs_bboy_base.glb', (gltf) => {
 ---
 
 ## Credits & License
-- Base body topology derived from **Blender Studio Human Base Meshes v1.4.1** (CC0 1.0 Universal), reshaped, rigged, textured, cel-shaded, and animated for GS.
+- Minimalist stylized all-quad cartoon body built with clean Catmull-Clark subdivision modeling in Blender for a 2D-from-all-angles graphic silhouette (boxy-soft torso, even-width tube arms, cartoon 5-finger hands, baggy-pant-like soft tube legs, chunky rounded blank sneaker feet).
